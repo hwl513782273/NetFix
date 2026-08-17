@@ -3,12 +3,11 @@
 > 一款 macOS 原生的网络诊断与一键修复工具，离线可用，专注本地网络配置故障排查（类似火绒「断网修复」）。/ A native macOS network diagnostics & one-click repair tool. Works offline, focused on local network configuration troubleshooting (inspired by Huorong's "断网修复").
 
 > **作者 Author：banqiu**
->
-> **⚠️ 使用声明 Usage Notice：本软件仅供个人免费使用，所有诊断与修复均在你的 Mac 本地完成，不上传任何数据。修复操作需管理员授权，请仅从你信任的来源获取。**
+> **许可证 License：MIT**（详见 LICENSE）。可自由使用、修改与再分发，须保留版权与许可声明。
 
-<img width="112" height="108" alt="image" src="https://github.com/user-attachments/assets/9e037478-969b-498c-99b8-f6ba90a39b52" />
+<p align="center"><img src="AppIcon_1024.png" width="96" height="96" alt="NetFix"></p>
 
- [下载最新版 / Download](https://github.com/hwl513782273/NetFix/releases/latest) · [问题反馈 / Issues](https://github.com/hwl513782273/NetFix/issues)
+[下载最新版 / Download](https://github.com/hwl513782273/NetFix/releases/latest) · [问题反馈 / Issues](https://github.com/hwl513782273/NetFix/issues)
 
 ---
 
@@ -37,15 +36,41 @@ codesign --force --deep --sign - NetFix.app
 
 打包 DMG（需 dmgbuild）：
 ```bash
-python3 -m dmgbuild -s dmgbuild_settings.py -D basedir="$(pwd)" "NetFix" "NetFix_v1.2.4.dmg"
+python3 -m dmgbuild -s dmgbuild_settings.py -D basedir="$(pwd)" "NetFix" "11.0-NetFix-1.2.4-universal.dmg"
 ```
 
 ### macOS 版本选择
 - **Apple Silicon（M1 及更新）— 推荐**：下载 `11.0-NetFix-1.2.4-universal.dmg`（同时包含 arm64 + x86_64，macOS 11.0+ 通用）。
-- **仅 Apple Silicon、要最小体积**：下载 `NetFix_v1.2.4.dmg`（纯 arm64，macOS 15.0+）。
+- **仅 Apple Silicon、要最小体积**：下载 `15.0-NetFix-1.2.4-arm64.dmg`（纯 arm64，macOS 15.0+）。
 - **Intel Mac（含 10.15 老机器）**：下载 `10.15-NetFix-1.2.4-x86_64.dmg`（纯 x86_64，macOS 10.15+）。
 
-> 三档 DMG 均为 ad-hoc 签名、**未公证（notarized）**，首次打开请右键「打开」放行 Gatekeeper。
+> 三档 DMG 均为 ad-hoc 签名、**未公证（notarized）**，首次打开请右键「打开」放行 Gatekeeper；在 Apple Silicon 上 Intel 版需通过 Rosetta 2 运行。各档均由同一套源码经 `-target` 注入构建，源码零改动。
+
+> 仓库「发行版 / Releases」的命名格式为：`支持最低版本-NetFix-版本-架构`（如 `11.0-NetFix-1.2.4-universal.dmg`）。
+
+### 支持的检测项 / Supported checks
+
+| 类别 Category | 检测项 Check | 说明 Description |
+|---|---|---|
+| 硬件 Hardware | 网卡状态 | 检查网卡是否启用 / 已连接（Wi‑Fi 是否开启） |
+| 地址 Address | 本机 IP | 检测是否成功获取到 IP 地址 |
+| 地址 Address | DHCP 服务 | 是否通过 DHCP 获取地址，或当前为静态 IP |
+| 代理 Proxy | WiFi 代理 | 当前 WiFi 的系统代理是否可用、能否真正把流量带出外网 |
+| 代理 Proxy | 代理环境变量 | 检查 `HTTP_PROXY` / `HTTPS_PROXY` 等环境变量 |
+| 连通 Connectivity | 网关连通 | 默认网关是否可达 |
+| 连通 Connectivity | DNS 解析 | 真实域名解析是否成功（超时即判失败） |
+| 连通 Connectivity | 外网连通（国内） | `apple.com` / `qq.com` 是否可达 |
+| 连通 Connectivity | 外网连通（境外） | `google.com` 是否可达（经代理 / 隧道） |
+| 质量 Quality | 网络丢包 | ping 公网地址的丢包率 |
+
+### 差异化亮点 / Why this tool
+- 🧰 **图形化一键修复，告别命令行**：把「敲多条命令、记一堆参数」的排障过程，浓缩成一个按钮。看不懂终端？没关系，点一下就行。
+- 🌐 **国内 / 境外外网分层判定**：一眼区分是「本地配置问题」还是「代理 / VPN 通道失效」——微信能上、网页打不开，立刻定位根因。
+- 🔌 **代理失效精准识别**：系统代理端口明明在监听，却把流量带不出去？它能识别这种「假通」，并一键关代理回退直连。
+- 🔒 **全本地、零上传**：诊断与修复都在你的 Mac 上完成，不依赖云端、不联网也能跑（除连通性测试本身）。你的网络拓扑不外传。
+- 📦 **原生单文件 App，零依赖**：拖入「应用程序」即用，首启自动注册开机自启；没有 install 脚本、没有常驻后台进程、不污染系统。
+- 🪟 **修复过程透明可审计**：每步执行的系统命令都打印在诊断日志里；只有点「立即修复」才弹密码框，授权完全由你掌控。
+- 💻 **一份源码，覆盖 Apple Silicon 与 Intel**：从 macOS 10.15 老机器到 15 最新系统，三档 DMG 任选。
 
 ### 已知限制 / Known limitations
 - 在 macOS 15 且为 ad-hoc 签名时，系统对第三方 App 读取 Wi‑Fi 名称（SSID）有隐私限制，**状态卡片可能显示「Wi‑Fi 已连接，但无法读取名称」**。这是系统权限限制，并非故障；授予「定位」权限、或使用经 Developer ID 签名 + 公证的版本后可正常显示（详见 Issues）。
@@ -78,36 +103,17 @@ codesign --force --deep --sign - NetFix.app
 
 Build the DMG (requires dmgbuild):
 ```bash
-python3 -m dmgbuild -s dmgbuild_settings.py -D basedir="$(pwd)" "NetFix" "NetFix_v1.2.4.dmg"
+python3 -m dmgbuild -s dmgbuild_settings.py -D basedir="$(pwd)" "NetFix" "11.0-NetFix-1.2.4-universal.dmg"
 ```
 
 ### Choose a macOS build
 - **Apple Silicon (M1 or newer) — recommended**: use `11.0-NetFix-1.2.4-universal.dmg` (contains both arm64 + x86_64, universal, macOS 11.0+).
-- **Apple Silicon only, smallest size**: use `NetFix_v1.2.4.dmg` (arm64 only, macOS 15.0+).
+- **Apple Silicon only, smallest size**: use `15.0-NetFix-1.2.4-arm64.dmg` (arm64 only, macOS 15.0+).
 - **Intel Mac (including old 10.15 machines)**: use `10.15-NetFix-1.2.4-x86_64.dmg` (x86_64 only, macOS 10.15+).
 
-> All three DMGs are ad-hoc signed and **not notarized**; right-click "Open" on first launch to bypass Gatekeeper.
+> All three DMGs are ad-hoc signed and **not notarized**; right-click "Open" on first launch to bypass Gatekeeper. The Intel build runs on Apple Silicon via Rosetta 2. Each build comes from the same source via `-target` injection — zero source changes.
 
-### Known limitations
-- On macOS 15 with an ad-hoc signature, the system restricts third-party apps from reading the Wi‑Fi name (SSID); the status card may show "Wi‑Fi connected, but name unreadable". This is a system privacy limitation, not a fault — granting Location permission or using a Developer ID signed + notarized build resolves it (see Issues).
-- Diagnosis and repair cover **local network configuration** faults only (proxy / gateway / DNS / DHCP); an upstream outage (ISP, remote server) is an environmental state and out of repair scope.
-
----
-
-## 支持的检测项 / Supported checks
-
-| 类别 Category | 检测项 Check | 说明 Description |
-|---|---|---|
-| 硬件 Hardware | 网卡状态 | 检查网卡是否启用 / 已连接（Wi‑Fi 是否开启） |
-| 地址 Address | 本机 IP | 检测是否成功获取到 IP 地址 |
-| 地址 Address | DHCP 服务 | 是否通过 DHCP 获取地址，或当前为静态 IP |
-| 代理 Proxy | WiFi 代理 | 当前 WiFi 的系统代理是否可用、能否真正把流量带出外网 |
-| 代理 Proxy | 代理环境变量 | 检查 `HTTP_PROXY` / `HTTPS_PROXY` 等环境变量 |
-| 连通 Connectivity | 网关连通 | 默认网关是否可达 |
-| 连通 Connectivity | DNS 解析 | 真实域名解析是否成功（超时即判失败） |
-| 连通 Connectivity | 外网连通（国内） | `apple.com` / `qq.com` 是否可达 |
-| 连通 Connectivity | 外网连通（境外） | `google.com` 是否可达（经代理 / 隧道） |
-| 质量 Quality | 网络丢包 | ping 公网地址的丢包率 |
+> Release asset naming: `min-version-NetFix-version-arch` (e.g. `11.0-NetFix-1.2.4-universal.dmg`).
 
 ---
 
@@ -119,13 +125,11 @@ python3 -m dmgbuild -s dmgbuild_settings.py -D basedir="$(pwd)" "NetFix" "NetFix
 ---
 
 ## 许可证 / License
-**MIT License** — Copyright © 2026 banqiu. Released under the MIT License.
-
-- 允许：自由使用、修改、再分发（须保留版权与许可声明）。
-- 禁止：在保留声明的前提下无额外限制；详见仓库 `LICENSE` 文件。
-- 完整文本见 [LICENSE](LICENSE)
+**MIT License** — 版权归 **banqiu** 所有（2026）。
+- 允许个人与商业免费使用、修改、再分发，须保留版权与许可声明。
+- 完整条款见 [LICENSE](LICENSE)。
 
 ---
 
 ## 支持 / Support
-NetFix 是一款免费开源工具，基于 MIT 许可发布，离线、无广告。如果它帮到了你，欢迎在 Issues 反馈问题或提交 PR。
+NetFix 是一款免费开源工具，基于 MIT 许可发布，离线、无广告。如果你觉得好用，欢迎在 GitHub 上点个 Star，或反馈问题 / 提交 PR 帮它变得更好 —— 纯自愿。 This tool is free, open-source, and ad-free. If it helps you, a GitHub Star or an issue/PR is warmly welcome — entirely optional.
