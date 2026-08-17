@@ -6,7 +6,8 @@
 >
 > **⚠️ 使用声明 Usage Notice：本软件仅供个人免费使用，所有诊断与修复均在你的 Mac 本地完成，不上传任何数据。修复操作需管理员授权，请仅从你信任的来源获取。**
 
- (https://avatars.githubusercontent.com/u/273417284?v=4&size=40)](https://github.com/hwl513782273) [下载最新版 / Download](https://github.com/hwl513782273/NetFix/releases/latest) · [问题反馈 / Issues](https://github.com/hwl513782273/NetFix/issues)
+<img width="112" height="108" alt="image" src="https://github.com/user-attachments/assets/9e037478-969b-498c-99b8-f6ba90a39b52" />
+ [下载最新版 / Download](https://github.com/hwl513782273/NetFix/releases/latest) · [问题反馈 / Issues](https://github.com/hwl513782273/NetFix/issues)
 
 ---
 
