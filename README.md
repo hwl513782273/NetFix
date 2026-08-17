@@ -48,22 +48,22 @@ python3 -m dmgbuild -s dmgbuild_settings.py -D basedir="$(pwd)" "NetFix" "11.0-N
 
 > 仓库「发行版 / Releases」的命名格式为：`支持最低版本-NetFix-版本-架构`（如 `11.0-NetFix-1.2.4-universal.dmg`）。
 
-### 支持的检测项 / Supported checks
+### 支持的检测项
 
-| 类别 Category | 检测项 Check | 说明 Description |
+| 类别 | 检测项 | 说明 |
 |---|---|---|
-| 硬件 Hardware | 网卡状态 | 检查网卡是否启用 / 已连接（Wi‑Fi 是否开启） |
-| 地址 Address | 本机 IP | 检测是否成功获取到 IP 地址 |
-| 地址 Address | DHCP 服务 | 是否通过 DHCP 获取地址，或当前为静态 IP |
-| 代理 Proxy | WiFi 代理 | 当前 WiFi 的系统代理是否可用、能否真正把流量带出外网 |
-| 代理 Proxy | 代理环境变量 | 检查 `HTTP_PROXY` / `HTTPS_PROXY` 等环境变量 |
-| 连通 Connectivity | 网关连通 | 默认网关是否可达 |
-| 连通 Connectivity | DNS 解析 | 真实域名解析是否成功（超时即判失败） |
-| 连通 Connectivity | 外网连通（国内） | `apple.com` / `qq.com` 是否可达 |
-| 连通 Connectivity | 外网连通（境外） | `google.com` 是否可达（经代理 / 隧道） |
-| 质量 Quality | 网络丢包 | ping 公网地址的丢包率 |
+| 硬件 | 网卡状态 | 检查网卡是否启用 / 已连接（Wi‑Fi 是否开启） |
+| 地址 | 本机 IP | 检测是否成功获取到 IP 地址 |
+| 地址 | DHCP 服务 | 是否通过 DHCP 获取地址，或当前为静态 IP |
+| 代理 | WiFi 代理 | 当前 WiFi 的系统代理是否可用、能否真正把流量带出外网 |
+| 代理 | 代理环境变量 | 检查 `HTTP_PROXY` / `HTTPS_PROXY` 等环境变量 |
+| 连通 | 网关连通 | 默认网关是否可达 |
+| 连通 | DNS 解析 | 真实域名解析是否成功（超时即判失败） |
+| 连通 | 外网连通（国内） | `apple.com` / `qq.com` 是否可达 |
+| 连通 | 外网连通（境外） | `google.com` 是否可达（经代理 / 隧道） |
+| 质量 | 网络丢包 | ping 公网地址的丢包率 |
 
-### 差异化亮点 / Why this tool
+### 差异化亮点
 - 🧰 **图形化一键修复，告别命令行**：把「敲多条命令、记一堆参数」的排障过程，浓缩成一个按钮。看不懂终端？没关系，点一下就行。
 - 🌐 **国内 / 境外外网分层判定**：一眼区分是「本地配置问题」还是「代理 / VPN 通道失效」——微信能上、网页打不开，立刻定位根因。
 - 🔌 **代理失效精准识别**：系统代理端口明明在监听，却把流量带不出去？它能识别这种「假通」，并一键关代理回退直连。
@@ -72,7 +72,7 @@ python3 -m dmgbuild -s dmgbuild_settings.py -D basedir="$(pwd)" "NetFix" "11.0-N
 - 🪟 **修复过程透明可审计**：每步执行的系统命令都打印在诊断日志里；只有点「立即修复」才弹密码框，授权完全由你掌控。
 - 💻 **一份源码，覆盖 Apple Silicon 与 Intel**：从 macOS 10.15 老机器到 15 最新系统，三档 DMG 任选。
 
-### 已知限制 / Known limitations
+### 已知限制
 - 在 macOS 15 且为 ad-hoc 签名时，系统对第三方 App 读取 Wi‑Fi 名称（SSID）有隐私限制，**状态卡片可能显示「Wi‑Fi 已连接，但无法读取名称」**。这是系统权限限制，并非故障；授予「定位」权限、或使用经 Developer ID 签名 + 公证的版本后可正常显示（详见 Issues）。
 - 诊断与修复仅覆盖**本地网络配置类**故障（代理 / 网关 / DNS / DHCP）；外部链路中断（运营商、远端服务器）属环境状态，不在可修复范围内。
 
@@ -82,7 +82,7 @@ python3 -m dmgbuild -s dmgbuild_settings.py -D basedir="$(pwd)" "NetFix" "11.0-N
 
 ### Highlights
 - Live network status card on launch: Wi‑Fi name (SSID), connection-type icon, interface, IP / subnet / MAC / DNS / gateway at a glance.
-- One-click diagnosis of common faults: network hardware, local IP, DHCP, WiFi proxy, proxy env vars, gateway, DNS, internet reachability (domestic / overseas tiers), packet loss.
+- One-click diagnosis of common faults: network hardware, local IP, DHCP, Wi‑Fi proxy, proxy env vars, gateway, DNS, internet reachability (domestic / overseas tiers), packet loss.
 - Internet reachability is split into **domestic** (apple.com / qq.com) and **overseas** (google.com) tiers: domestic works but overseas fails → it's obviously a **broken proxy / VPN tunnel**.
 - "WeChat works but web pages don't?" — automatically pinpoints whether it's a **DNS resolution fault** or a **system proxy failure**, then offers one-click repair.
 - One-click repair uses native system commands (networksetup / ipconfig / dscacheutil): disable dead proxy → fall back to direct, flush DNS, renew DHCP, Wi‑Fi power cycle, and more.
@@ -114,6 +114,34 @@ python3 -m dmgbuild -s dmgbuild_settings.py -D basedir="$(pwd)" "NetFix" "11.0-N
 > All three DMGs are ad-hoc signed and **not notarized**; right-click "Open" on first launch to bypass Gatekeeper. The Intel build runs on Apple Silicon via Rosetta 2. Each build comes from the same source via `-target` injection — zero source changes.
 
 > Release asset naming: `min-version-NetFix-version-arch` (e.g. `11.0-NetFix-1.2.4-universal.dmg`).
+
+### Supported checks
+
+| Category | Check | Description |
+|---|---|---|
+| Hardware | Network adapter | Checks whether the adapter is enabled / connected (Wi‑Fi powered on) |
+| Address | Local IP | Checks whether an IP address was obtained |
+| Address | DHCP service | Whether address came from DHCP, or currently a static IP |
+| Proxy | Wi‑Fi proxy | Whether the current Wi‑Fi system proxy is usable and can actually carry traffic out |
+| Proxy | Proxy env vars | Checks HTTP_PROXY / HTTPS_PROXY and similar env vars |
+| Connectivity | Gateway | Default gateway reachable |
+| Connectivity | DNS resolution | Real domain resolution succeeds (timeout = failure) |
+| Connectivity | Internet (domestic) | apple.com / qq.com reachable |
+| Connectivity | Internet (overseas) | google.com reachable (via proxy / tunnel) |
+| Quality | Packet loss | Packet loss rate to a public ping target |
+
+### Why this tool
+- 🧰 **GUI one-click repair, no terminal needed**: collapses the "type many commands, remember many flags" troubleshooting into a single button. Can't read Terminal? No problem — just click.
+- 🌐 **Domestic / overseas internet tiers**: at a glance tells whether it's a local config issue or a broken proxy / VPN tunnel. WeChat works but web doesn't? The root cause is pinned instantly.
+- 🔌 **Detects fake-working proxies**: the system proxy port is listening but can't carry traffic out? It spots this "looks-fine-but-dead" state and falls back to direct connection with one click.
+- 🔒 **Fully local, zero upload**: diagnosis and repair run entirely on your Mac — no cloud dependency, works offline (except the reachability test itself). Your network topology never leaves the machine.
+- 📦 **Native single-file app, zero dependencies**: drag into Applications and it just works; auto-registers a LaunchAgent on first launch. No install scripts, no background daemons, nothing pollutes your system.
+- 🪟 **Transparent, auditable repairs**: every system command executed is printed in the diagnostic log. The password prompt appears only when you click "Repair" — authorization stays in your hands.
+- 💻 **One codebase, Apple Silicon + Intel**: from old macOS 10.15 machines to the latest 15, pick among three DMG builds.
+
+### Known limitations
+- On macOS 15 with an ad-hoc signature, the system restricts third-party apps from reading the Wi‑Fi name (SSID); the status card may show "Wi‑Fi connected, but name unreadable". This is a system privacy limitation, not a fault — granting Location permission or using a Developer ID signed + notarized build resolves it (see Issues).
+- Diagnosis and repair cover **local network configuration** faults only (proxy / gateway / DNS / DHCP); an upstream outage (ISP, remote server) is an environmental state and out of repair scope.
 
 ---
 
