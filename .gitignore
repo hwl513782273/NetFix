@@ -1,0 +1,14 @@
+# Build artifacts / distributables
+*.dmg
+*.app/
+NetFix.app/
+
+# Icon working set (derived from AppIcon.icns)
+AppIcon.iconset/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
