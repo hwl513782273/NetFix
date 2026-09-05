@@ -112,7 +112,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     /// 真正可一键修复的问题（提示类 warning 不计）
     let fixableIssues: Set<String> = ["proxy_dead", "proxy_no_out", "dhcp_fail",
-                                       "dns_fail", "no_ip", "no_gateway", "hosts_suspicious"]
+                                       "dns_fail", "no_ip", "no_gateway", "gateway_unreachable", "hosts_suspicious"]
     func fixableCount(_ results: [CheckResult]) -> Int {
         results.filter { $0.issue.map { fixableIssues.contains($0) } ?? false }.count
     }

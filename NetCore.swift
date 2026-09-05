@@ -454,6 +454,15 @@ func currentNetworkStatus(iface inputIface: String? = nil) -> NetworkStatus {
     var dnsServers = dnsOut.components(separatedBy: "\n")
         .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
         .filter { !$0.isEmpty && !$0.lowercased().contains("error") && !$0.lowercased().contains("any") }
+    
+    // 备用：从 scutil --dns 提取实际 DNS（处理 DHCP 自动获取场景）
+    if dnsServers.isEmpty {
+        let (scutilOut, _) = shell("scutil --dns 2>/dev/null | grep '^  nameserver\\[.*\\]' | awk -F': ' '{print $2}'", timeout: 5)
+        dnsServers = scutilOut.components(separatedBy: "\n")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+    }
+    
     if dnsServers.isEmpty { dnsServers = ["自动获取"] }
 
     // 子网掩码
@@ -1012,7 +1021,7 @@ func buildRepairScript(_ results: [CheckResult], service: String) -> String {
         lines.append("echo '[修复] 重置 DNS 为自动获取'")
         lines.append("networksetup -setdnsservers \"\(service)\" Empty"); actions += 1
     }
-    if has("no_ip") || has("no_gateway") || has("dns_fail") {
+    if has("no_ip") || has("no_gateway") || has("gateway_unreachable") || has("dns_fail") {
         lines.append("echo '[修复] 重新获取 DHCP 地址'")
         lines.append("ipconfig set \"\(iface)\" DHCP 2>/dev/null"); actions += 1
         if service == "Wi-Fi" {
